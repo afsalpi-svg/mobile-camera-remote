@@ -82,3 +82,7 @@ header .start-disclaimer{
   object-position:center;
   margin:0 auto;
 }
+
+.request-item{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #d5ddec}
+.request-item:last-child{border-bottom:0}
+.request-item .actions{margin-top:8px}
