@@ -4,12 +4,11 @@ const statusEl = $("status");
 let role=null, room="", localStream=null, pc=null, dataChannel=null;
 let facingMode="environment", pendingIce=[], recorder=null, recordedChunks=[];
 function setStatus(message){statusEl.textContent=message;}
-function validRoom(v){return /^[A-Za-z0-9-]{4,30}$/.test(v);}
+function validRoom(v){return /^[0-9]{5}$/.test(v);}
 function showRole(v){$("deviceRole").textContent=v==="phone"?"📱 This device: PHONE CAMERA":v==="laptop"?"💻 This device: LAPTOP REMOTE":"No device role selected";}
 function makeRoomCode(){
-  const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const bytes=new Uint8Array(8); crypto.getRandomValues(bytes);
-  return "CAM-"+Array.from(bytes,b=>alphabet[b%alphabet.length]).join("");
+  const bytes=new Uint32Array(1);crypto.getRandomValues(bytes);
+  return String(10000+(bytes[0]%90000));
 }
 function showQr(){
   const url=new URL(location.href);url.search="";url.searchParams.set("room",room);url.searchParams.set("role","phone");
@@ -23,7 +22,8 @@ function setRoomCreated(on){
 }
 function join(choice){
   const value=$("room").value.trim();
-  if(!validRoom(value)){setStatus("Use 4–30 letters, numbers or hyphens for the room code.");return;}
+  if(!validRoom(value)){setStatus("Enter a valid 5-digit room code.");return;}
+  if($("roomPassword").value.length<4){setStatus("Enter a password with at least 4 characters.");return;}
   if(role&&(role!==choice||room!==value))disconnect(false);
   role=choice;room=value;showRole(role);
   $("phonePanel").classList.toggle("hidden",role!=="phone");
@@ -43,12 +43,12 @@ function disconnect(notify=true){
   $("qrPanel").classList.add("hidden");$("disconnect").disabled=true;showRole(null);setRoomCreated(false);
   setStatus("Disconnected. Create or join a room to connect again.");
 }
-$("createRoom").onclick=()=>{$("room").value=makeRoomCode();join("laptop");setRoomCreated(true);showQr();};
+$("createRoom").onclick=()=>{if(role)disconnect(false);$("room").value=makeRoomCode();join("laptop");if(role==="laptop"){setRoomCreated(true);showQr();}};
 $("phoneMode").onclick=()=>join("phone");$("laptopMode").onclick=()=>join("laptop");
 $("disconnect").onclick=()=>disconnect(true);$("phoneDisconnect").onclick=()=>disconnect(true);$("laptopDisconnect").onclick=()=>disconnect(true);
 $("copyRoom").onclick=async()=>{try{await navigator.clipboard.writeText($("room").value);setStatus("Room code copied.");}catch{setStatus("Select and copy the room code manually.");}};
 socket.on("joined",({role:r})=>setStatus("Password accepted. Connected as "+r+". Waiting for the other device…"));
-socket.on("join-error",({message})=>{role=null;room="";$("phonePanel").classList.add("hidden");$("laptopPanel").classList.add("hidden");$("disconnect").disabled=true;showRole(null);setStatus(message||"Could not join room.");});
+socket.on("join-error",({message})=>{role=null;room="";$("phonePanel").classList.add("hidden");$("laptopPanel").classList.add("hidden");$("disconnect").disabled=true;showRole(null);$("qrPanel").classList.add("hidden");setRoomCreated(false);setStatus(message||"Could not join room.");});
 socket.on("peer-joined",async({role:other})=>{setStatus((other==="phone"?"Phone camera":"Laptop remote")+" joined. Connecting…");if(role==="phone"&&localStream)await makeOffer();});
 socket.on("peer-left",({role:left}={})=>{if(!role)return;setStatus((left==="phone"?"Phone camera":"Other device")+" disconnected. Disconnecting this device too…");disconnect(true);});
 function iceServers(){const a=[{urls:"stun:stun.l.google.com:19302"}];const u=window.TURN_URL||"",n=window.TURN_USERNAME||"",p=window.TURN_CREDENTIAL||"";if(u&&n&&p)a.push({urls:u,username:n,credential:p});return a;}
