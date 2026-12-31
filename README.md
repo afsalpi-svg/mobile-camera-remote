@@ -65,3 +65,26 @@ Provider dashboards may give several URLs (UDP/TCP/TLS). Prefer the exact secure
 - The room code is not user authentication. Anyone who knows it and can reach the server may join that room. Do not use a predictable code for private situations.
 - The photo is saved on the phone only. The laptop displays the live feed and sends the shutter command; it does not receive or save the captured photo.
 - Browser restrictions mean a remote laptop click may not be allowed to trigger a silent download on every phone. The app therefore also shows a **Save photo to this phone** link to tap if needed.
+
+
+## Offline USB mode (Windows + Android)
+
+This runs the signaling server on your laptop and uses USB tethering as the local network. It does not use Render or internet.
+
+### One-time setup
+1. Install Node.js 18 or newer on Windows.
+2. Install mkcert using its official guide: https://github.com/FiloSottile/mkcert#installation
+3. Download or clone this project to your laptop.
+4. Connect the phone by USB and enable Android **USB tethering**.
+5. Open PowerShell in the project folder and run `.start-local.ps1`.
+6. The script creates a local HTTPS certificate and displays the laptop's IP addresses.
+7. Copy `certs\rootCA.pem` to Android and install it as a CA certificate under Android Settings → Security (menu names vary). Only install the certificate you generated and keep it private.
+
+### Use it
+1. Connect USB and enable USB tethering.
+2. Run `.start-local.ps1` on the laptop.
+3. On the phone, open the laptop USB-network address printed by the script, using `https://` and port `:3000`.
+4. On the laptop, open `https://localhost:3000`.
+5. Create a room, scan the QR code, enter the same password on both devices, and start the phone camera.
+
+Use the actual USB-network IP, not an unrelated Wi-Fi/Ethernet IP. If the page does not load, check Windows Firewall and try the other detected IP. The generated root CA must be installed on the phone for browser camera access. USB tethering provides the network; WebRTC carries the video. This is not a direct USB camera driver. Keep the local server running while using the app.
