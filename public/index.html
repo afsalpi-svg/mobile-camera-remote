@@ -38,18 +38,18 @@
         <button id="startCamera">Start camera</button>
         <button id="switchCamera" class="secondary">Switch camera</button><button id="phoneDisconnect" class="danger">Disconnect</button>
       </div>
-      <p class="hint">Keep this page open. When the laptop takes a photo, it will appear below. Tap Save photo if your browser does not save it automatically.</p>
+      <p class="hint">Keep this page open. The laptop can take photos and start/stop video recording. Media is saved on this phone.</p>
       <canvas id="captureCanvas" class="hidden"></canvas>
-      <div id="phoneResult"></div>
+      <div id="phoneResult"></div><div id="videoResult"></div>
     </section>
 
     <section id="laptopPanel" class="panel hidden">
       <h2>Laptop live view</h2>
       <video id="remoteVideo" autoplay playsinline></video>
       <div class="actions">
-        <button id="shutter" disabled>● TAKE PHOTO</button><button id="laptopDisconnect" class="danger">Disconnect</button>
+        <button id="shutter" disabled>● TAKE PHOTO</button><button id="startRecording" disabled>● START VIDEO</button><button id="stopRecording" class="secondary" disabled>■ STOP VIDEO</button><button id="laptopDisconnect" class="danger">Disconnect</button>
       </div>
-      <p class="hint">The shutter command is sent to your phone. The photo is saved on the phone, not the laptop.</p>
+      <p class="hint">Photo and video commands are sent to your phone. Captured photos and recorded videos are saved on the phone.</p>
     </section>
 
     <footer>Use HTTPS · Keep both devices online · Do not share your room code publicly.</footer>
