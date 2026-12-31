@@ -40,11 +40,51 @@ function disconnect(notify=true){
   $("phoneVideo").srcObject=null;$("remoteVideo").srcObject=null;
   $("shutter").disabled=true;$("startRecording").disabled=true;$("stopRecording").disabled=true;
   $("phonePanel").classList.add("hidden");$("laptopPanel").classList.add("hidden");
-  $("qrPanel").classList.add("hidden");$("disconnect").disabled=true;showRole(null);setRoomCreated(false);
+  $("qrPanel").classList.add("hidden");$("requestsPanel").classList.add("hidden");accessRequests.clear();renderAccessRequests();$("disconnect").disabled=true;showRole(null);setRoomCreated(false);
   setStatus("Disconnected. Create or join a room to connect again.");
 }
 $("createRoom").onclick=()=>{if(role)disconnect(true);$("room").value=makeRoomCode();join("laptop");if(role==="laptop"){setRoomCreated(true);showQr();}};
 $("phoneMode").onclick=()=>join("phone");$("laptopMode").onclick=()=>join("laptop");
+function requestJoin(choice){
+  const value=$("room").value.trim();
+  if(!validRoom(value)){setStatus("Enter the 5-digit room code first.");return;}
+  if(role)disconnect(true);
+  role=null;room=value;pendingRequestedRole=choice;
+  socket.emit("request-join",{room:value,role:choice});
+  setStatus("Join request sent. Waiting for the room creator to approve…");
+}
+let pendingRequestedRole=null;
+$("requestPhone").onclick=()=>requestJoin("phone");
+$("requestLaptop").onclick=()=>requestJoin("laptop");
+const accessRequests=new Map();
+function renderAccessRequests(){
+  const list=$("requestsList");list.replaceChildren();
+  if(!accessRequests.size){list.textContent="No pending requests.";return;}
+  for(const [requestId,request] of accessRequests){
+    const item=document.createElement("div");item.className="request-item";
+    const label=document.createElement("strong");label.textContent="A device wants to join as "+request.role;
+    const actions=document.createElement("div");actions.className="actions";
+    const approve=document.createElement("button");approve.textContent="Approve";
+    approve.onclick=()=>{socket.emit("approve-join",{requestId,approve:true});accessRequests.delete(requestId);renderAccessRequests();};
+    const reject=document.createElement("button");reject.textContent="Reject";reject.className="danger";
+    reject.onclick=()=>{socket.emit("approve-join",{requestId,approve:false});accessRequests.delete(requestId);renderAccessRequests();};
+    actions.append(approve,reject);item.append(label,actions);list.append(item);
+  }
+}
+socket.on("join-request",request=>{
+  accessRequests.set(request.requestId,request);
+  $("requestsPanel").classList.remove("hidden");renderAccessRequests();
+  setStatus("A device is requesting to join your room.");
+});
+socket.on("request-sent",()=>setStatus("Request sent. Keep this page open for approval."));
+socket.on("request-denied",({message}={})=>{pendingRequestedRole=null;room="";setStatus(message||"The room creator rejected the request.");});
+socket.on("join-approved",({room:approvedRoom,role:approvedRole})=>{
+  pendingRequestedRole=null;room=approvedRoom;role=approvedRole;showRole(role);
+  $("phonePanel").classList.toggle("hidden",role!=="phone");
+  $("laptopPanel").classList.toggle("hidden",role!=="laptop");
+  $("disconnect").disabled=false;
+  setStatus("Request approved. Connecting…");
+});
 $("disconnect").onclick=()=>disconnect(true);$("phoneDisconnect").onclick=()=>disconnect(true);$("laptopDisconnect").onclick=()=>disconnect(true);
 $("copyRoom").onclick=async()=>{try{await navigator.clipboard.writeText($("room").value);setStatus("Room code copied.");}catch{setStatus("Select and copy the room code manually.");}};
 socket.on("joined",({role:r})=>setStatus("Password accepted. Connected as "+r+". Waiting for the other device…"));
