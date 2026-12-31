@@ -6,3 +6,7 @@
 #roomQr img,#roomQr canvas{max-width:100%;height:auto!important}
 .qr-url{font-size:11px;overflow-wrap:anywhere;color:#aab5d1}
 button.danger{background:#6b2938;color:#fff}
+
+#startRecording{background:#dc4664;color:white}
+#stopRecording{background:#384866;color:white}
+#videoResult video{max-height:55vh}
