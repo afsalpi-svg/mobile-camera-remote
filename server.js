@@ -14,10 +14,16 @@ io.on("connection", (socket) => {
   socket.on("join-room", ({ room, role }) => {
     if (typeof room !== "string" || !/^[A-Za-z0-9-]{4,30}$/.test(room)) return;
     if (!["phone", "laptop"].includes(role)) return;
+    const existingPeers = [...(io.sockets.adapter.rooms.get(room) || [])]
+      .map(id => io.sockets.sockets.get(id))
+      .filter(peer => peer && peer.data.role);
     socket.join(room);
     socket.data.room = room;
     socket.data.role = role;
     socket.to(room).emit("peer-joined", { role });
+    for (const peer of existingPeers) {
+      socket.emit("peer-joined", { role: peer.data.role });
+    }
     socket.emit("joined", { room, role });
   });
 
