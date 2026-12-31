@@ -30,7 +30,7 @@ io.on("connection", (socket) => {
     });
   }
 
-  socket.on("disconnect", () => {
+  socket.on("leave-room", () => {\n    const room = socket.data.room;\n    if (room) { socket.to(room).emit("peer-left", { role: socket.data.role }); socket.leave(room); }\n    socket.data.room = null; socket.data.role = null;\n  });\n\n  socket.on("disconnect", () => {
     if (socket.data.room) socket.to(socket.data.room).emit("peer-left", { role: socket.data.role });
   });
 });
