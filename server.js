@@ -6,14 +6,19 @@ const path = require("path");
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
+const roomPasswords = new Map();
 
 app.use(express.static(path.join(__dirname, "public")));
 app.get("/health", (_req, res) => res.json({ ok: true }));
 
 io.on("connection", (socket) => {
-  socket.on("join-room", ({ room, role }) => {
+  socket.on("join-room", ({ room, role, password }) => {
     if (typeof room !== "string" || !/^[A-Za-z0-9-]{4,30}$/.test(room)) return;
     if (!["phone", "laptop"].includes(role)) return;
+    if (typeof password !== "string" || password.length < 4 || password.length > 64) { socket.emit("join-error", { message: "Enter a room password of at least 4 characters." }); return; }
+    const savedPassword = roomPasswords.get(room);
+    if (savedPassword && savedPassword !== password) { socket.emit("join-error", { message: "Incorrect room password. Check it and try again." }); return; }
+    if (!savedPassword) roomPasswords.set(room, password);
     const existingPeers = [...(io.sockets.adapter.rooms.get(room) || [])]
       .map(id => io.sockets.sockets.get(id))
       .filter(peer => peer && peer.data.role);
