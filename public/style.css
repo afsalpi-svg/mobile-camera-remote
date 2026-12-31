@@ -191,5 +191,6 @@ video{max-width:100%;max-height:min(68vh,720px)}
 body.layout-editing [data-layout-item]{outline:2px dashed #2869ff!important;outline-offset:3px;cursor:move!important;touch-action:none;user-select:none}
 .layout-editing [data-layout-item] .layout-resize-handle{position:absolute;z-index:10001;right:-7px;bottom:-7px;width:18px;height:18px;border:2px solid white;border-radius:5px;background:#2869ff;box-shadow:0 1px 5px #0007;cursor:nwse-resize;touch-action:none}
 .layout-editing [data-layout-item] *{pointer-events:none!important}
+.layout-editing [data-layout-item] > .layout-resize-handle{pointer-events:auto!important}
 .layout-editing #layoutToolbar,.layout-editing #layoutToolbar *{pointer-events:auto!important}
 @media(max-width:599px){.layout-toolbar{top:7px;right:7px;left:7px;justify-content:center;max-width:none;padding:7px}.layout-toolbar button{padding:9px 10px;font-size:11px}.layout-toolbar #layoutHint{width:100%;text-align:center}}
