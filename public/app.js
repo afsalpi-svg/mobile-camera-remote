@@ -29,7 +29,7 @@ function join(choice){
   $("phonePanel").classList.toggle("hidden",role!=="phone");
   $("laptopPanel").classList.toggle("hidden",role!=="laptop");
   $("disconnect").disabled=false;
-  socket.emit("join-room",{room,role});setStatus("Joining room "+room+" as "+role+"…");
+  socket.emit("join-room",{room,role,password:$("roomPassword").value});setStatus("Checking room password…");
 }
 function disconnect(notify=true){
   if(notify&&socket.connected)socket.emit("leave-room");
@@ -47,7 +47,8 @@ $("createRoom").onclick=()=>{$("room").value=makeRoomCode();join("laptop");setRo
 $("phoneMode").onclick=()=>join("phone");$("laptopMode").onclick=()=>join("laptop");
 $("disconnect").onclick=()=>disconnect(true);$("phoneDisconnect").onclick=()=>disconnect(true);$("laptopDisconnect").onclick=()=>disconnect(true);
 $("copyRoom").onclick=async()=>{try{await navigator.clipboard.writeText($("room").value);setStatus("Room code copied.");}catch{setStatus("Select and copy the room code manually.");}};
-socket.on("joined",({role:r})=>setStatus("Connected to server as "+r+". Waiting for the other device…"));
+socket.on("joined",({role:r})=>setStatus("Password accepted. Connected as "+r+". Waiting for the other device…"));
+socket.on("join-error",({message})=>{role=null;room="";$("phonePanel").classList.add("hidden");$("laptopPanel").classList.add("hidden");$("disconnect").disabled=true;showRole(null);setStatus(message||"Could not join room.");});
 socket.on("peer-joined",async({role:other})=>{setStatus((other==="phone"?"Phone camera":"Laptop remote")+" joined. Connecting…");if(role==="phone"&&localStream)await makeOffer();});
 socket.on("peer-left",({role:left}={})=>{if(pc){pc.close();pc=null;}dataChannel=null;pendingIce=[];$("shutter").disabled=true;$("startRecording").disabled=true;setStatus((left==="phone"?"Phone camera":"Other device")+" disconnected from the room.");});
 function iceServers(){const a=[{urls:"stun:stun.l.google.com:19302"}];const u=window.TURN_URL||"",n=window.TURN_USERNAME||"",p=window.TURN_CREDENTIAL||"";if(u&&n&&p)a.push({urls:u,username:n,credential:p});return a;}
@@ -91,5 +92,5 @@ $("shutter").onclick=()=>{if(dataChannel&&dataChannel.readyState==="open"){dataC
 $("startRecording").onclick=()=>{if(dataChannel&&dataChannel.readyState==="open"){dataChannel.send("START_VIDEO");$("startRecording").disabled=true;$("stopRecording").disabled=false;setStatus("Video recording requested on phone.");}};
 $("stopRecording").onclick=()=>{if(dataChannel&&dataChannel.readyState==="open"){dataChannel.send("STOP_VIDEO");$("startRecording").disabled=false;$("stopRecording").disabled=true;setStatus("Stopping video recording on phone…");}};
 const params=new URLSearchParams(location.search),incomingRoom=params.get("room"),incomingRole=params.get("role");
-if(incomingRoom&&incomingRole==="phone"&&validRoom(incomingRoom)){$("room").value=incomingRoom;join("phone");setStatus("QR scanned. This device is PHONE CAMERA. Tap Start camera.");}
+if(incomingRoom&&incomingRole==="phone"&&validRoom(incomingRoom)){$("room").value=incomingRoom;setStatus("QR scanned. Enter the room password, then tap I am the phone camera.");}
 window.addEventListener("beforeunload",()=>{if(localStream)localStream.getTracks().forEach(t=>t.stop());});
