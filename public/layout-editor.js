@@ -100,7 +100,7 @@
     });
   }
 
-  editButton.addEventListener("click", () => setEditing(true));
+  document.addEventListener("click", event => {\n    if (editing && !event.target.closest("#layoutToolbar")) {\n      event.preventDefault();\n      event.stopImmediatePropagation();\n    }\n  }, true);\n\n  editButton.addEventListener("click", () => setEditing(true));
   saveButton.addEventListener("click", () => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(snapshot()));
