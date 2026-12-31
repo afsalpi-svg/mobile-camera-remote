@@ -50,7 +50,7 @@ $("copyRoom").onclick=async()=>{try{await navigator.clipboard.writeText($("room"
 socket.on("joined",({role:r})=>setStatus("Password accepted. Connected as "+r+". Waiting for the other device…"));
 socket.on("join-error",({message})=>{role=null;room="";$("phonePanel").classList.add("hidden");$("laptopPanel").classList.add("hidden");$("disconnect").disabled=true;showRole(null);setStatus(message||"Could not join room.");});
 socket.on("peer-joined",async({role:other})=>{setStatus((other==="phone"?"Phone camera":"Laptop remote")+" joined. Connecting…");if(role==="phone"&&localStream)await makeOffer();});
-socket.on("peer-left",({role:left}={})=>{if(pc){pc.close();pc=null;}dataChannel=null;pendingIce=[];$("shutter").disabled=true;$("startRecording").disabled=true;setStatus((left==="phone"?"Phone camera":"Other device")+" disconnected from the room.");});
+socket.on("peer-left",({role:left}={})=>{if(!role)return;setStatus((left==="phone"?"Phone camera":"Other device")+" disconnected. Disconnecting this device too…");disconnect(true);});
 function iceServers(){const a=[{urls:"stun:stun.l.google.com:19302"}];const u=window.TURN_URL||"",n=window.TURN_USERNAME||"",p=window.TURN_CREDENTIAL||"";if(u&&n&&p)a.push({urls:u,username:n,credential:p});return a;}
 function createPeerConnection(){
  if(pc)pc.close();pc=new RTCPeerConnection({iceServers:iceServers()});
