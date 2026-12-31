@@ -10,3 +10,37 @@ button.danger{background:#6b2938;color:#fff}
 #startRecording{background:#dc4664;color:white}
 #stopRecording{background:#384866;color:white}
 #videoResult video{max-height:55vh}
+
+
+/* LiveLens brand theme */
+body{
+  background:
+    linear-gradient(90deg,
+      #4f6ff2 0%,#4f6ff2 17.8%,
+      #101010 17.8%,#101010 18.05%,
+      #ffffff 18.05%,#ffffff 81.95%,
+      #101010 81.95%,#101010 82.2%,
+      #ffca05 82.2%,#ffca05 100%);
+  color:#172033;
+  background-attachment:fixed;
+}
+.shell{position:relative;z-index:1}
+header{background:rgba(255,255,255,.92);border:1px solid #111;border-radius:22px;padding:20px;box-shadow:0 12px 32px #17203318}
+.brand-mark{width:min(100%,440px);margin:0 auto 10px}
+.brand-mark svg{display:block;width:100%;height:auto}
+header .eyebrow{color:#176fe5}
+header h1{color:#172033;text-align:center}
+header .sub{color:#4b5568;text-align:center}
+.start-disclaimer{background:#fff8d9;border:1px solid #edc42d;border-radius:12px;padding:11px 13px;color:#54440c;font-size:13px;line-height:1.5}
+.panel{background:rgba(255,255,255,.96);border:1px solid #171717;color:#172033;box-shadow:0 12px 36px #17203320}
+.panel .hint,.panel p{color:#596579}
+.panel label{color:#172033}
+input{background:#fff;color:#172033;border-color:#9aa7bb}
+.status{color:#087b43}
+.role-badge{background:#eef4ff;color:#164b9b;border-color:#9db8ed}
+.qr-panel{background:#f5f8ff;border-color:#8299c4}
+footer{color:#26334a}
+@media(max-width:520px){
+  body{background:linear-gradient(90deg,#4f6ff2 0%,#4f6ff2 7%,#101010 7%,#101010 7.4%,#fff 7.4%,#fff 92.6%,#101010 92.6%,#101010 93%,#ffca05 93%,#ffca05 100%)}
+  .brand-mark{width:min(100%,360px)}
+}
