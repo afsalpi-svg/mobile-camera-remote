@@ -20,7 +20,7 @@
         <input id="room" maxlength="30" autocomplete="off" spellcheck="false" value="AFSAL-2026">
         <button id="createRoom">Create room</button><button id="copyRoom" class="secondary">Copy code</button>
       </div>
-      <p class="hint">Enter the same code on both devices. Choose a code only you share.</p>
+      <label for="roomPassword">Room password</label><input id="roomPassword" type="password" minlength="4" maxlength="64" placeholder="Enter room password" autocomplete="off"><p class="hint">Both devices must enter the same room code and password.</p>
       <div class="actions">
         <button id="phoneMode">I am the phone camera</button>
         <button id="laptopMode" class="secondary">I am the laptop remote</button>
