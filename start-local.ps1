@@ -16,6 +16,10 @@ mkcert -key-file ".\certs\camera-key.pem" -cert-file ".\certs\camera-cert.pem" @
 if ($LASTEXITCODE -ne 0) { throw "Certificate generation failed." }
 $root = (mkcert -CAROOT | Select-Object -Last 1).Trim()
 Copy-Item (Join-Path $root "rootCA.pem") ".\certs\rootCA.pem" -Force
+Write-Host ""
+$usbAddress = Read-Host "Enter the laptop IP address for the USB tethering network from the list above"
+if ($usbAddress -notin $addresses) { throw "That IP address was not in the detected list." }
+$env:LOCAL_HOST = $usbAddress
 Write-Host "Install certs\rootCA.pem on your Android phone as a CA certificate."
 Write-Host "Open the laptop USB-network address above on the phone."
 Write-Host "Local mode does not use Render or internet."
