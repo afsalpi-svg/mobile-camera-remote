@@ -11,7 +11,7 @@ function makeRoomCode(){
   return String(10000+(bytes[0]%90000));
 }
 function showQr(){
-  const url=new URL(location.href);url.search="";url.searchParams.set("room",room);url.searchParams.set("role","phone");
+  const url=new URL(location.href);if(window.LOCAL_MODE&&window.LOCAL_HOST)url.hostname=window.LOCAL_HOST;url.search="";url.searchParams.set("room",room);url.searchParams.set("role","phone");
   $("roomQr").replaceChildren();$("qrUrl").textContent=url.toString();$("qrPanel").classList.remove("hidden");
   if(window.QRCode)new QRCode($("roomQr"),{text:url.toString(),width:210,height:210,correctLevel:QRCode.CorrectLevel.M});
   else $("roomQr").textContent="QR unavailable. Open the link shown below.";
