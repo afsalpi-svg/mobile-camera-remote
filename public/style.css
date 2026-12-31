@@ -188,7 +188,7 @@ video{max-width:100%;max-height:min(68vh,720px)}
 .layout-toolbar button{font-size:12px;padding:10px 12px;white-space:nowrap}
 .layout-toolbar [hidden]{display:none!important}
 .layout-toolbar #layoutHint{color:#dce6ff;font-size:11px;padding:0 5px}
-body.layout-editing [data-layout-item]{outline:2px dashed #2869ff!important;outline-offset:3px;cursor:move!important;touch-action:none;user-select:none}
+body.layout-editing [data-layout-item]{outline:2px dashed #2869ff!important;outline-offset:3px;cursor:move!important;touch-action:none;user-select:none;position:relative!important}
 .layout-editing [data-layout-item] .layout-resize-handle{position:absolute;z-index:10001;right:-7px;bottom:-7px;width:18px;height:18px;border:2px solid white;border-radius:5px;background:#2869ff;box-shadow:0 1px 5px #0007;cursor:nwse-resize;touch-action:none}
 .layout-editing [data-layout-item] *{pointer-events:none!important}
 .layout-editing [data-layout-item] > .layout-resize-handle{pointer-events:auto!important}
