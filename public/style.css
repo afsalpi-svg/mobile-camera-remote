@@ -110,3 +110,74 @@ header .start-disclaimer{
   border-radius:50%;
   background:#e2a600;
 }
+
+
+/* Responsive layouts: phones, tablets, laptops and large screens */
+html{width:100%;min-width:0;overflow-x:hidden}
+body{min-width:0;overflow-x:hidden}
+.shell{width:min(920px,94%);margin:clamp(16px,4vw,38px) auto}
+header,.panel{min-width:0}
+.panel{padding:clamp(14px,2.5vw,22px)}
+.roomrow{align-items:stretch}
+.roomrow input{min-width:0;flex:1 1 190px}
+.roomrow button{flex:0 1 auto}
+.actions{align-items:stretch}
+.actions button{flex:1 1 190px;min-width:0;white-space:normal;line-height:1.25}
+video{max-width:100%;max-height:min(68vh,720px)}
+#roomQr{max-width:100%;margin-inline:auto}
+#qrPanel{text-align:center}
+#qrPanel .hint{text-align:left}
+#roomQr img,#roomQr canvas{max-width:100%;height:auto!important}
+.brand-mark img{max-width:100%;height:auto}
+.start-disclaimer{overflow-wrap:anywhere}
+
+/* Tablet */
+@media (min-width:600px) and (max-width:900px){
+  .shell{width:min(820px,94%)}
+  header{padding:clamp(18px,3vw,26px)}
+  .roomrow button{flex:1 1 auto}
+  .actions button{flex:1 1 220px}
+}
+
+/* Mobile phones */
+@media (max-width:599px){
+  .shell{width:calc(100% - 20px);margin:12px auto 22px}
+  header{padding:15px 13px;border-radius:16px}
+  .brand-mark{width:min(100%,300px)!important;margin-bottom:7px}
+  .brand-mark img{max-height:150px}
+  h1{font-size:clamp(25px,8vw,34px);line-height:1.12}
+  header .sub{font-size:14px}
+  .dev-notice{font-size:10px;margin-bottom:10px}
+  .panel{padding:14px;border-radius:15px;margin:12px 0}
+  .roomrow{display:grid;grid-template-columns:1fr 1fr}
+  .roomrow input{grid-column:1/-1;width:100%;min-height:46px}
+  .roomrow button{width:100%;min-height:44px;padding:11px 9px;font-size:13px}
+  .actions{display:grid;grid-template-columns:1fr;gap:9px}
+  .actions button{width:100%;min-height:46px;padding:12px;font-size:14px}
+  input{width:100%;min-width:0;min-height:46px}
+  .role-badge{max-width:100%;white-space:normal}
+  .qr-panel{padding:12px}
+  #roomQr{width:min(230px,100%);min-height:0;aspect-ratio:1}
+  video{max-height:55vh}
+  .photo{max-width:100%}
+  footer{padding:0 8px;font-size:11px}
+}
+
+/* Small phones */
+@media (max-width:360px){
+  .shell{width:calc(100% - 14px)}
+  header{padding:12px 10px}
+  .panel{padding:11px}
+  .roomrow{grid-template-columns:1fr}
+  .roomrow input{grid-column:auto}
+  .roomrow button{font-size:12px}
+  .dev-notice{font-size:9px}
+}
+
+/* Short landscape screens */
+@media (max-height:500px) and (orientation:landscape){
+  .shell{margin:10px auto}
+  video{max-height:65vh}
+  header{padding:12px}
+  .brand-mark img{max-height:100px}
+}
