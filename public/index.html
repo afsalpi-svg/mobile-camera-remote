@@ -24,11 +24,18 @@
       </div>
       <label for="roomPassword">Room password</label><input id="roomPassword" type="password" minlength="4" maxlength="64" placeholder="Enter room password" autocomplete="off"><p class="hint">Create a random 5-digit code, then scan the QR code on your phone. Enter the same password on both devices.</p>
       <div class="actions">
-        <button id="phoneMode">I am the phone camera</button>
-        <button id="laptopMode" class="secondary">I am the laptop remote</button>
+        <button id="phoneMode">Join with password as phone camera</button>
+        <button id="laptopMode" class="secondary">Join with password as laptop remote</button>
+        <button id="requestPhone" class="secondary">Request to join as phone</button>
+        <button id="requestLaptop" class="secondary">Request to join as laptop</button>
         <button id="disconnect" class="danger" disabled>Disconnect</button>
       </div>
       <div id="deviceRole" class="role-badge">No device role selected</div>
+      <section id="requestsPanel" class="qr-panel hidden">
+        <h2>Room access requests</h2>
+        <p class="hint">Approve only devices you recognise.</p>
+        <div id="requestsList"></div>
+      </section>
       <section id="qrPanel" class="qr-panel hidden"><h2>Scan with your phone</h2><p class="hint">Open your phone camera and scan this QR code. It opens this room and selects Phone Camera automatically.</p><div id="roomQr"></div><p id="qrUrl" class="qr-url"></p></section>
       <div id="status" class="status">Not connected</div>
     </section>
