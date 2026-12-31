@@ -87,6 +87,15 @@ socket.on("join-approved",({room:approvedRoom,role:approvedRole})=>{
 });
 $("disconnect").onclick=()=>disconnect(true);$("phoneDisconnect").onclick=()=>disconnect(true);$("laptopDisconnect").onclick=()=>disconnect(true);
 $("copyRoom").onclick=async()=>{try{await navigator.clipboard.writeText($("room").value);setStatus("Room code copied.");}catch{setStatus("Select and copy the room code manually.");}};
+$("shareRoom").onclick=async()=>{
+  const code=$("room").value.trim(),password=$("roomPassword").value;
+  if(!validRoom(code)){setStatus("Create or enter a valid room code first.");return;}
+  if(password.length<4){setStatus("Enter the room password before sharing, or ask the other device to send a join request.");return;}
+  const url=new URL(location.href);url.search="";url.searchParams.set("room",code);url.searchParams.set("role","phone");
+  const message="Join my LiveLens camera room.\nRoom code: "+code+"\nPassword: "+password+"\nOpen: "+url.toString()+"\nKeep these details private.";
+  try{if(navigator.share)await navigator.share({title:"Join my LiveLens room",text:message,url:url.toString()});else{await navigator.clipboard.writeText(message);setStatus("Room details copied. Share them privately.");return;}setStatus("Room details ready to share.");}
+  catch(error){if(error.name!=="AbortError")setStatus("Could not open sharing. Copy the room code and password manually.");}
+};
 socket.on("joined",({role:r})=>setStatus("Password accepted. Connected as "+r+". Waiting for the other device…"));
 socket.on("join-error",({message})=>{role=null;room="";$("phonePanel").classList.add("hidden");$("laptopPanel").classList.add("hidden");$("disconnect").disabled=true;showRole(null);$("qrPanel").classList.add("hidden");setRoomCreated(false);setStatus(message||"Could not join room.");});
 socket.on("peer-joined",async({role:other})=>{setStatus((other==="phone"?"Phone camera":"Laptop remote")+" joined. Connecting…");if(role==="phone"&&localStream)await makeOffer();});
