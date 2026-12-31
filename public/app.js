@@ -18,7 +18,7 @@ function showQr(){
 }
 function setRoomCreated(on){
   $("createRoom").textContent=on?"Room created ✓":"Create room";
-  $("createRoom").disabled=on;
+  $("createRoom").disabled=false;
 }
 function join(choice){
   const value=$("room").value.trim();
@@ -43,7 +43,7 @@ function disconnect(notify=true){
   $("qrPanel").classList.add("hidden");$("disconnect").disabled=true;showRole(null);setRoomCreated(false);
   setStatus("Disconnected. Create or join a room to connect again.");
 }
-$("createRoom").onclick=()=>{if(role)disconnect(false);$("room").value=makeRoomCode();join("laptop");if(role==="laptop"){setRoomCreated(true);showQr();}};
+$("createRoom").onclick=()=>{if(role)disconnect(true);$("room").value=makeRoomCode();join("laptop");if(role==="laptop"){setRoomCreated(true);showQr();}};
 $("phoneMode").onclick=()=>join("phone");$("laptopMode").onclick=()=>join("laptop");
 $("disconnect").onclick=()=>disconnect(true);$("phoneDisconnect").onclick=()=>disconnect(true);$("laptopDisconnect").onclick=()=>disconnect(true);
 $("copyRoom").onclick=async()=>{try{await navigator.clipboard.writeText($("room").value);setStatus("Room code copied.");}catch{setStatus("Select and copy the room code manually.");}};
