@@ -85,4 +85,28 @@ header .start-disclaimer{
 
 .request-item{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #d5ddec}
 .request-item:last-child{border-bottom:0}
-.request-item .actions{margin-top:8px}
+
+/* Development status notice aligned to the left */
+.dev-notice{
+  align-self:flex-start;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin:0 0 14px;
+  padding:7px 11px;
+  border:1px solid #edc42d;
+  border-radius:999px;
+  background:#fff8d9;
+  color:#54440c;
+  font-size:11px;
+  line-height:1.2;
+  text-align:left;
+}
+.dev-notice strong{letter-spacing:.6px}
+.dev-dot{
+  width:7px;
+  height:7px;
+  flex:0 0 7px;
+  border-radius:50%;
+  background:#e2a600;
+}
