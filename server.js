@@ -15,7 +15,7 @@ const roomPasswords = new Map();
 
 app.use(express.static(path.join(__dirname, "public")));
 app.get("/health", (_req, res) => res.json({ ok: true, localMode }));
-app.get("/config.js", (_req, res) => { res.type("application/javascript").send("window.LOCAL_MODE = " + (localMode ? "true" : "false") + ";"); });
+app.get("/config.js", (_req, res) => { res.type("application/javascript").send("window.LOCAL_MODE = " + (localMode ? "true" : "false") + "; window.LOCAL_HOST = " + JSON.stringify(process.env.LOCAL_HOST || "") + ";"); });
 
 function clearPasswordIfRoomEmpty(room) {
   const members = io.sockets.adapter.rooms.get(room);
