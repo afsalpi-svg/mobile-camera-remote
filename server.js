@@ -1,15 +1,21 @@
 const express = require("express");
 const http = require("http");
+const https = require("https");
+const fs = require("fs");
 const { Server } = require("socket.io");
 const path = require("path");
 
 const app = express();
-const server = http.createServer(app);
+const localMode = process.env.LOCAL_MODE === "1";
+const server = localMode
+  ? https.createServer({ key: fs.readFileSync(process.env.HTTPS_KEY || "./certs/camera-key.pem"), cert: fs.readFileSync(process.env.HTTPS_CERT || "./certs/camera-cert.pem") }, app)
+  : http.createServer(app);
 const io = new Server(server);
 const roomPasswords = new Map();
 
 app.use(express.static(path.join(__dirname, "public")));
-app.get("/health", (_req, res) => res.json({ ok: true }));
+app.get("/health", (_req, res) => res.json({ ok: true, localMode }));
+app.get("/config.js", (_req, res) => { res.type("application/javascript").send("window.LOCAL_MODE = " + (localMode ? "true" : "false") + ";"); });
 
 function clearPasswordIfRoomEmpty(room) {
   const members = io.sockets.adapter.rooms.get(room);
