@@ -18,13 +18,16 @@
       <label for="room">Private room code</label>
       <div class="roomrow">
         <input id="room" maxlength="30" autocomplete="off" spellcheck="false" value="AFSAL-2026">
-        <button id="copyRoom" class="secondary">Copy code</button>
+        <button id="createRoom">Create room</button><button id="copyRoom" class="secondary">Copy code</button>
       </div>
       <p class="hint">Enter the same code on both devices. Choose a code only you share.</p>
       <div class="actions">
-        <button id="phoneMode">Use this phone as camera</button>
-        <button id="laptopMode" class="secondary">Use this laptop as remote</button>
+        <button id="phoneMode">I am the phone camera</button>
+        <button id="laptopMode" class="secondary">I am the laptop remote</button>
+        <button id="disconnect" class="danger" disabled>Disconnect</button>
       </div>
+      <div id="deviceRole" class="role-badge">No device role selected</div>
+      <section id="qrPanel" class="qr-panel hidden"><h2>Scan with your phone</h2><p class="hint">Open your phone camera and scan this QR code. It opens this room and selects Phone Camera automatically.</p><div id="roomQr"></div><p id="qrUrl" class="qr-url"></p></section>
       <div id="status" class="status">Not connected</div>
     </section>
 
@@ -33,7 +36,7 @@
       <video id="phoneVideo" autoplay playsinline muted></video>
       <div class="actions">
         <button id="startCamera">Start camera</button>
-        <button id="switchCamera" class="secondary">Switch camera</button>
+        <button id="switchCamera" class="secondary">Switch camera</button><button id="phoneDisconnect" class="danger">Disconnect</button>
       </div>
       <p class="hint">Keep this page open. When the laptop takes a photo, it will appear below. Tap Save photo if your browser does not save it automatically.</p>
       <canvas id="captureCanvas" class="hidden"></canvas>
@@ -44,7 +47,7 @@
       <h2>Laptop live view</h2>
       <video id="remoteVideo" autoplay playsinline></video>
       <div class="actions">
-        <button id="shutter" disabled>● TAKE PHOTO</button>
+        <button id="shutter" disabled>● TAKE PHOTO</button><button id="laptopDisconnect" class="danger">Disconnect</button>
       </div>
       <p class="hint">The shutter command is sent to your phone. The photo is saved on the phone, not the laptop.</p>
     </section>
@@ -52,6 +55,7 @@
     <footer>Use HTTPS · Keep both devices online · Do not share your room code publicly.</footer>
   </main>
   <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>
