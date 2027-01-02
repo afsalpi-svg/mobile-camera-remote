@@ -85,7 +85,7 @@ socket.on("join-approved",({room:approvedRoom,role:approvedRole})=>{
   $("disconnect").disabled=false;
   setStatus("Request approved. Connecting…");
 });
-$("disconnect").onclick=()=>disconnect(true);$("phoneDisconnect").onclick=()=>disconnect(true);$("laptopDisconnect").onclick=()=>disconnect(true);
+$("disconnect").onclick=()=>disconnect(true);$("laptopDisconnect").onclick=()=>disconnect(true);
 $("copyRoom").onclick=async()=>{try{await navigator.clipboard.writeText($("room").value);setStatus("Room code copied.");}catch{setStatus("Select and copy the room code manually.");}};
 $("shareRoom").onclick=async()=>{
   const code=$("room").value.trim(),password=$("roomPassword").value;
