@@ -6,35 +6,31 @@
   <title>LiveLens | Wireless Camera Studio</title>
   <meta name="description" content="LiveLens connects a phone camera to a remote laptop using a private room code, live video and remote photo capture.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://mobile-camera-remote.onrender.com/">
+  <link rel="canonical" href="https://livelens-multicamera.onrender.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="LiveLens | Camera Receiver & Remote Access">
   <meta property="og:description" content="Connect a phone camera to a remote device with LiveLens. Create private rooms, view live video and capture photos on your phone.">
   <meta property="og:url" content="https://mobile-camera-remote.onrender.com/">
-  <meta name="theme-color" content="#080d1b">
+  <meta name="theme-color" content="#f8fbff">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <main class="shell">
-    <header>
-      <div class="dev-notice"><span class="dev-dot"></span><strong>IN DEVELOPMENT</strong><span> · Available to use</span></div>
-      <div class="brand-mark"><img src="/livelens-logo.png" alt="LiveLens logo"></div>
-      <div class="eyebrow">WIRELESS CAMERA STUDIO</div>
-      <h1>LiveLens Studio</h1>
-      <p class="sub">Connect cameras. View live. Capture remotely.</p>
-      <p class="start-disclaimer"><strong>Privacy notice:</strong> Camera access requires your permission. Use this tool only with devices you own or are authorised to use. Keep your room code and password private.</p>
-    </header>
+    <nav class="topbar"><a class="nav-brand" href="/"><img src="/livelens-logo.png" alt="LiveLens"></a><div class="nav-links"><a href="#roomActions">Rooms</a><a href="#deviceSetup">Devices</a><a href="#deviceSetup">Share website</a><a href="#about">About</a></div></nav>
+<header class="hero"><div class="hero-copy"><div class="logo-frame"><img src="/livelens-logo.png" alt="LiveLens camera logo"></div><h1>Connect cameras.<br><span>Control remotely.</span></h1><p class="sub">Turn any device into a wireless camera, then watch or control it from another screen.</p><a class="tutorial-link" href="#deviceSetup">How it works</a></div><div class="device-art"><div class="device laptop"><div class="device-screen"><span>LiveLens</span><i></i></div><div class="device-base"></div></div><div class="device phone"><div class="phone-screen"><i></i></div></div><div class="device tablet"><div class="tablet-screen"><i></i></div></div><div class="wireless wireless-one">⌁</div><div class="wireless wireless-two">⌁</div></div><div class="dots dots-one"></div><div class="dots dots-two"></div></header>
+<section id="roomActions" class="room-actions"><div class="device-name-row"><label for="deviceName">Device Name</label><input id="deviceName" value="YellowFox_19" maxlength="32" placeholder="Enter device name"><button id="randomName" class="random-button" type="button">Random</button></div><div class="action-cards"><button id="createRoom" class="action-card create-card" type="button"><span class="card-icon">+</span><strong>Create Room</strong><small>Create a room, generate a unique code and QR, and connect your devices using a password.</small></button><button id="joinRoomAction" class="action-card join-card" type="button"><span class="card-icon link-icon">↗</span><strong>Join Room</strong><small>Enter a room code and password to connect to an existing room.</small></button></div></section>
 
-    <section class="panel setup">
+    <section id="deviceSetup" class="panel setup hidden">
+      <div class="section-heading"><span class="eyebrow">ROOM CONNECTION</span><h2>Connect your devices</h2><p>Use the same room code and password on the devices you want to connect.</p></div>
       <label for="room">5-digit room code</label>
       <div class="roomrow">
         <input id="room" maxlength="5" minlength="5" inputmode="numeric" pattern="[0-9]{5}" autocomplete="off" spellcheck="false" placeholder="12345">
-        <button id="createRoom">Random code</button><button id="copyRoom" class="secondary">Copy code</button><button id="shareRoom" class="secondary">Share room</button>
+        <button id="randomRoom" type="button" class="secondary">Random code</button><button id="copyRoom" class="secondary">Copy code</button><button id="shareRoom" class="secondary">Share room</button>
       </div>
       <label for="roomPassword">Room password</label><input id="roomPassword" type="password" minlength="4" maxlength="64" placeholder="Enter room password" autocomplete="off"><p class="hint">Create a random 5-digit code, then scan the QR code on your phone. Enter the same password on both devices.</p>
       <div class="actions">
-        <button id="phoneMode">Join with password as phone camera</button>
-        <button id="laptopMode" class="secondary">Join with password as laptop remote</button>
+        <button id="phoneMode">Join as Phone Camera</button>
+        <button id="laptopMode" class="secondary">Join as Laptop Remote</button>
         <button id="requestPhone" class="secondary">Request to join as phone</button>
         <button id="requestLaptop" class="secondary">Request to join as laptop</button>
         <button id="disconnect" class="danger" disabled>Disconnect</button>
@@ -79,7 +75,7 @@
       <p class="hint">Photo and video commands are sent to the connected phone. Captured media is saved on that phone.</p>
     </section>
 
-    <footer>
+    <footer id="about">
       <div>LiveLens · Use HTTPS · Keep both devices online · Do not share your room code publicly.</div>
       <div class="credit">Created with ChatGPT AI</div>
     </footer>
