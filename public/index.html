@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LiveLens – Use Your Phone as a Wireless Camera</title>
+  <title>LiveLens | Wireless Camera Studio</title>
   <meta name="description" content="LiveLens turns your phone into a wireless camera and your laptop into a remote shutter. Connect devices with a room code and QR code.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://mobile-camera-remote.onrender.com/">
+  <link rel="canonical" href="https://livelens.onrender.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="LiveLens – Wireless Camera Studio">
-  <meta property="og:description" content="Use your phone as a camera and your laptop as a remote shutter with LiveLens.">
-  <meta property="og:url" content="https://mobile-camera-remote.onrender.com/">
+  <meta property="og:title" content="LiveLens | Camera Receiver & Remote Access">
+  <meta property="og:description" content="Connect a phone camera to a remote device with LiveLens. Create private rooms, view live video and capture photos on your phone.">
+  <meta property="og:url" content="https://livelens.onrender.com/">
   <meta name="theme-color" content="#4f6ff2">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -20,8 +20,8 @@
       <div class="dev-notice"><span class="dev-dot"></span><strong>IN DEVELOPMENT</strong><span> · Available to use</span></div>
       <div class="brand-mark"><img src="/livelens-logo.png" alt="LiveLens logo"></div>
       <div class="eyebrow">WIRELESS CAMERA STUDIO</div>
-      <h1>LiveLens Camera</h1>
-      <p class="sub">Use your phone as the camera and your laptop as the remote shutter.</p>
+      <h1>LiveLens Studio</h1>
+      <p class="sub">Connect cameras. View live. Capture remotely.</p>
       <p class="start-disclaimer"><strong>Privacy notice:</strong> Camera access requires your permission. Use this tool only with devices you own or are authorised to use. Keep your room code and password private.</p>
     </header>
 
@@ -50,28 +50,37 @@
     </section>
 
     <section id="phonePanel" class="panel hidden">
-      <h2>Phone camera</h2>
-      <video id="phoneVideo" autoplay playsinline muted></video>
-      <div class="actions">
-        <button id="startCamera">Start camera</button>
-        <button id="switchCamera" class="secondary">Switch camera</button><button id="phoneDisconnect" class="danger">Disconnect</button>
+      <div class="device-heading"><div><span class="eyebrow">CAMERA DEVICE</span><h2>Phone Camera</h2></div><span class="live-pill">● DEVICE READY</span></div>
+      <div class="camera-frame"><video id="phoneVideo" autoplay playsinline muted></video><span class="live-tag">● LIVE PREVIEW</span></div>
+      <div class="actions camera-actions">
+        <button id="startCamera">▶ Start Stream</button>
+        <button id="stopCamera" class="danger" disabled>■ Stop Stream</button>
+        <button id="switchCamera" class="secondary">Switch Camera</button>
+        <button id="rotateView" class="secondary">↻ Rotate View</button>
       </div>
-      <p class="hint">Keep this page open. The laptop can take photos and start/stop video recording. Media is saved on this phone.</p>
+      <section class="settings-panel"><h3>⚙ Video Settings</h3>
+        <div class="settings-grid">
+          <label>Camera Source<select id="cameraSource"><option value="environment">Rear Camera</option><option value="user">Front Camera</option></select></label>
+          <label>Resolution<select id="cameraResolution"><option value="1280x720">720p HD</option><option value="1920x1080" selected>1080p Full HD</option><option value="640x480">480p SD</option></select></label>
+          <label>Frame Rate<select id="cameraFps"><option>24</option><option selected>30</option><option>60</option></select></label>
+        </div>
+      </section>
+      <p class="hint">Keep this page open while streaming. Remote photo and video capture are saved on this phone.</p>
       <canvas id="captureCanvas" class="hidden"></canvas>
       <div id="phoneResult"></div><div id="videoResult"></div>
     </section>
 
     <section id="laptopPanel" class="panel hidden">
-      <h2>Laptop live view</h2>
-      <video id="remoteVideo" autoplay playsinline></video>
+      <div class="device-heading"><div><span class="eyebrow">REMOTE ACCESS</span><h2>Camera Receiver</h2></div><span class="live-pill">● MONITORING</span></div>
+      <div class="camera-frame"><video id="remoteVideo" autoplay playsinline></video><span class="live-tag">● INCOMING FEED</span></div>
       <div class="actions">
         <button id="shutter" disabled>● TAKE PHOTO</button><button id="startRecording" disabled>● START VIDEO</button><button id="stopRecording" class="secondary" disabled>■ STOP VIDEO</button><button id="laptopDisconnect" class="danger">Disconnect</button>
       </div>
-      <p class="hint">Photo and video commands are sent to your phone. Captured photos and recorded videos are saved on the phone.</p>
+      <p class="hint">Photo and video commands are sent to the connected phone. Captured media is saved on that phone.</p>
     </section>
 
     <footer>
-      <div>Use HTTPS · Keep both devices online · Do not share your room code publicly.</div>
+      <div>LiveLens · Use HTTPS · Keep both devices online · Do not share your room code publicly.</div>
       <div class="credit">Created with ChatGPT AI</div>
     </footer>
   </main>
