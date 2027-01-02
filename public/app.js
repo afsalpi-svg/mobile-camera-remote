@@ -2,7 +2,7 @@ const socket = io();
 const $ = id => document.getElementById(id);
 const statusEl = $("status");
 let role=null, room="", localStream=null, pc=null, dataChannel=null;
-let facingMode="environment", pendingIce=[], recorder=null, recordedChunks=[];
+let facingMode="environment", pendingIce=[], recorder=null, recordedChunks=[], rotated=false;
 function setStatus(message){statusEl.textContent=message;}
 function validRoom(v){return /^[0-9]{5}$/.test(v);}
 function showRole(v){$("deviceRole").textContent=v==="phone"?"📱 This device: PHONE CAMERA":v==="laptop"?"💻 This device: LAPTOP REMOTE":"No device role selected";}
@@ -118,8 +118,20 @@ async function makeOffer(){if(role!=="phone"||!localStream)return;createPeerConn
 socket.on("offer",async offer=>{if(role!=="laptop")return;createPeerConnection();await pc.setRemoteDescription(offer);const answer=await pc.createAnswer();await pc.setLocalDescription(answer);socket.emit("answer",answer);for(const x of pendingIce)await pc.addIceCandidate(x);pendingIce=[];});
 socket.on("answer",async answer=>{if(role!=="phone"||!pc)return;await pc.setRemoteDescription(answer);for(const x of pendingIce)await pc.addIceCandidate(x);pendingIce=[];});
 socket.on("ice-candidate",async candidate=>{if(!pc||!pc.remoteDescription)pendingIce.push(candidate);else try{await pc.addIceCandidate(candidate);}catch(e){console.warn(e);}});
-$("startCamera").onclick=async()=>{try{if(localStream)localStream.getTracks().forEach(t=>t.stop());localStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facingMode},width:{ideal:1920},height:{ideal:1080}}});$("phoneVideo").srcObject=localStream;setStatus("Phone camera is on. Waiting for laptop…");if(pc){pc.close();pc=null;}await makeOffer();}catch(e){setStatus("Camera error: "+e.message+". Allow camera permission and use HTTPS.");}};
-$("switchCamera").onclick=()=>{facingMode=facingMode==="environment"?"user":"environment";if(localStream)$("startCamera").click();};
+function selectedCameraConstraints(){
+ const source=$("cameraSource")?.value||facingMode;
+ const [width,height]=($("cameraResolution")?.value||"1920x1080").split("x").map(Number);
+ const fps=Number($("cameraFps")?.value||30);
+ facingMode=source;
+ return {audio:false,video:{facingMode:{ideal:source},width:{ideal:width},height:{ideal:height},frameRate:{ideal:fps,max:fps}}};
+}
+$("startCamera").onclick=async()=>{try{if(localStream)localStream.getTracks().forEach(t=>t.stop());localStream=await navigator.mediaDevices.getUserMedia(selectedCameraConstraints());$("phoneVideo").srcObject=localStream;$("stopCamera").disabled=false;setStatus("Phone camera is on. Waiting for laptop…");if(pc){pc.close();pc=null;}await makeOffer();}catch(e){setStatus("Camera error: "+e.message+". Allow camera permission and use HTTPS.");}};
+$("switchCamera").onclick=()=>{facingMode=facingMode==="environment"?"user":"environment";if($("cameraSource"))$("cameraSource").value=facingMode;if(localStream)$("startCamera").click();};
+$("cameraSource").onchange=()=>{facingMode=$("cameraSource").value;if(localStream)$("startCamera").click();};
+$("cameraResolution").onchange=()=>{if(localStream)$("startCamera").click();};
+$("cameraFps").onchange=()=>{if(localStream)$("startCamera").click();};
+$("stopCamera").onclick=()=>{if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null;}$("phoneVideo").srcObject=null;$("stopCamera").disabled=true;if(pc){pc.close();pc=null;}dataChannel=null;setStatus("Camera stream stopped.");};
+$("rotateView").onclick=()=>{rotated=!rotated;for(const id of ["phoneVideo","remoteVideo"]){const v=$(id);if(v)v.classList.toggle("rotated-view",rotated);}setStatus(rotated?"Preview rotated 90°. Tap again to restore.":"Preview orientation restored.");};
 function captureOnPhone(){
  const v=$("phoneVideo");if(!v.videoWidth||!v.videoHeight){setStatus("Camera is not ready yet.");return;}
  const canvas=$("captureCanvas");canvas.width=v.videoWidth;canvas.height=v.videoHeight;canvas.getContext("2d").drawImage(v,0,0,canvas.width,canvas.height);
