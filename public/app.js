@@ -43,7 +43,10 @@ function disconnect(notify=true){
   $("qrPanel").classList.add("hidden");$("requestsPanel").classList.add("hidden");accessRequests.clear();renderAccessRequests();$("disconnect").disabled=true;showRole(null);setRoomCreated(false);
   setStatus("Disconnected. Create or join a room to connect again.");
 }
-$("createRoom").onclick=()=>{if(role)disconnect(true);$("room").value=makeRoomCode();join("laptop");if(role==="laptop"){setRoomCreated(true);showQr();}};
+$("createRoom").onclick=()=>{$("deviceSetup").classList.remove("hidden");$("deviceSetup").scrollIntoView({behavior:"smooth",block:"start"});if(role)disconnect(true);$("room").value=makeRoomCode();join("laptop");if(role==="laptop"){setRoomCreated(true);showQr();}};
+$("randomRoom").onclick=()=>{$("room").value=makeRoomCode();setStatus("Random room code generated. Enter a password and choose a device role.");};
+$("joinRoomAction").onclick=()=>{$("deviceSetup").classList.remove("hidden");$("deviceSetup").scrollIntoView({behavior:"smooth",block:"start"});$("room").focus();};
+$("randomName").onclick=()=>{const a=["Blue","Swift","Bright","Yellow","Silver","Pixel","Nova","Sunny"],b=["Fox","Lens","Falcon","Eagle","Tiger","Camera","Wave","Bird"];const pick=x=>x[Math.floor(Math.random()*x.length)];$("deviceName").value=pick(a)+pick(b)+"_"+Math.floor(10+Math.random()*90);};
 $("phoneMode").onclick=()=>join("phone");$("laptopMode").onclick=()=>join("laptop");
 function requestJoin(choice){
   const value=$("room").value.trim();
