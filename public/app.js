@@ -131,7 +131,7 @@ $("cameraSource").onchange=()=>{facingMode=$("cameraSource").value;if(localStrea
 $("cameraResolution").onchange=()=>{if(localStream)$("startCamera").click();};
 $("cameraFps").onchange=()=>{if(localStream)$("startCamera").click();};
 $("stopCamera").onclick=()=>{if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null;}$("phoneVideo").srcObject=null;$("stopCamera").disabled=true;if(pc){pc.close();pc=null;}dataChannel=null;setStatus("Camera stream stopped.");};
-$("rotateView").onclick=()=>{rotated=!rotated;for(const id of ["phoneVideo","remoteVideo"]){const v=$(id);if(v)v.classList.toggle("rotated-view",rotated);}setStatus(rotated?"Preview rotated 90°. Tap again to restore.":"Preview orientation restored.");};
+function togglePreviewRotation(){rotated=!rotated;for(const id of ["phoneVideo","remoteVideo"]){const v=$(id);if(v)v.classList.toggle("rotated-view",rotated);}setStatus(rotated?"Preview rotated 90°. Tap again to restore.":"Preview orientation restored.");}\n$("rotateView").onclick=togglePreviewRotation;$("rotateRemoteView").onclick=togglePreviewRotation;
 function captureOnPhone(){
  const v=$("phoneVideo");if(!v.videoWidth||!v.videoHeight){setStatus("Camera is not ready yet.");return;}
  const canvas=$("captureCanvas");canvas.width=v.videoWidth;canvas.height=v.videoHeight;canvas.getContext("2d").drawImage(v,0,0,canvas.width,canvas.height);
